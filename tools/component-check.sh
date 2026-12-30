@@ -4,12 +4,7 @@ phase=$1
 unit=$2
 if [[ $phase == setup ]]; then
     bash tools/stage-component.sh "$unit" production
-    if [[ $unit == rptadv-samplerate-adapter ]]; then
-        docker pull ghcr.io/cpeter1207/rptadv-samplerate-adapter-ci:latest
-        docker tag ghcr.io/cpeter1207/rptadv-samplerate-adapter-ci:latest dsp-quality:local
-    else
-        docker build --pull -t dsp-quality:local -f production/containers/quality.Dockerfile production/containers
-    fi
+    docker build --pull -t dsp-quality:local -f production/containers/quality.Dockerfile production/containers
     printf 'image=dsp-quality:local\ncheckout=production\n' >> "$GITHUB_OUTPUT"
     exit
 fi

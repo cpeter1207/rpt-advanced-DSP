@@ -45,7 +45,7 @@ DEBIAN_RUNTIME_DEB = $(DEBIAN_OUTPUT_DIR)/librptadv-samplerate-adapter2_$(DEBIAN
 DEBIAN_DEV_DEB = $(DEBIAN_OUTPUT_DIR)/librptadv-samplerate-adapter-dev_$(DEBIAN_VERSION)_$(DEBIAN_ARCH).deb
 DEBIAN_STAGE = build/debian-package-stage
 AUTOPKGTEST_DIR = build/autopkgtest
-AUTOPKGTEST_TESTBED_IMAGE ?= ghcr.io/cpeter1207/rptadv-samplerate-adapter-ci:latest
+AUTOPKGTEST_TESTBED_IMAGE ?= $(QUALITY_IMAGE)
 AUTOPKGTEST_PROJECT_LABEL = org.rptadvanced.test.project=$(PACKAGE)
 AUTOPKGTEST_SCOPE_LABEL = org.rptadvanced.test.scope=autopkgtest
 COVERAGE_TOOLCHAIN ?= nightly-2025-02-20
@@ -124,7 +124,6 @@ coverage:
 
 quality-image:
 	docker image pull $(QUALITY_BASE_IMAGE)
-	docker image pull $(AUTOPKGTEST_TESTBED_IMAGE)
 	docker build --pull --build-arg BASE_IMAGE=$(QUALITY_BASE_IMAGE) --tag $(QUALITY_IMAGE) \
 		--file containers/quality.Dockerfile containers
 
