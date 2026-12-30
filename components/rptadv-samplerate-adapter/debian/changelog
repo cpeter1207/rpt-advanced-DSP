@@ -1,0 +1,47 @@
+rptadv-samplerate-adapter (0.2.0~alpha4-1) unstable; urgency=medium
+
+  * License the project under GPL version 2 or later.
+  * Publish checksummed package and source manifests for the SD image.
+
+ -- Codex <codex@users.noreply.github.com>  Fri, 04 Dec 2026 13:48:25 +0000
+
+rptadv-samplerate-adapter (0.2.0~alpha3-1) unstable; urgency=medium
+
+  * Add explicit prepared manual pacing through an optional ABI2 descriptor tail.
+  * Preserve ordinary clock correction and source-position/reset contracts.
+  * Retain requested compensation across every legal large conversion call.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Mon, 09 Nov 2026 12:00:00 -0600
+
+rptadv-samplerate-adapter (0.2.0~alpha2-1) unstable; urgency=medium
+
+  * Append a compatible live input-delay query for ordered source spans.
+  * Preserve ABI2/SONAME2 and the original descriptor prefix.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Tue, 13 Oct 2026 12:00:00 -0500
+
+rptadv-samplerate-adapter (0.2.0~alpha1-1) unstable; urgency=medium
+
+  * Replace the backend with prepared libswresample Kaiser conversion.
+  * Publish ABI2/SONAME2 with explicit rates, bounds and queue observation.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Mon, 28 Sep 2026 12:00:00 -0500
+
+rptadv-samplerate-adapter (0.1.0~alpha3-1) unstable; urgency=medium
+
+  * Map all stable converter selectors to SRC_LINEAR without changing ABI v1.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Fri, 25 Sep 2026 07:35:01 -0500
+
+rptadv-samplerate-adapter (0.1.0~alpha2-1) unstable; urgency=medium
+
+  * Publish the next Debian 13 alpha packages with the existing ABI-major-1
+    sample-rate conversion interface.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sat, 19 Sep 2026 09:00:00 -0500
+
+rptadv-samplerate-adapter (0.1.0~alpha1-1) unstable; urgency=medium
+
+  * Initial libsamplerate adapter package.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sat, 12 Sep 2026 12:00:00 -0500
