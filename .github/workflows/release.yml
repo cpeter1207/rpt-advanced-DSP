@@ -14,6 +14,6 @@ permissions:
   pull-requests: read
 jobs:
   promote:
-    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/component-release.yml@31bf6778b8d426eb63f002d73fb74eae3c38cf2a
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/component-release.yml@d44a728c076944b091cea07c6a713fc3b85dff16
     with:
       tag: ${{ inputs.tag || '' }}
