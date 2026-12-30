@@ -4,7 +4,7 @@ unit=${GITHUB_REF_NAME%/v*}
 upstream=${GITHUB_REF_NAME#*/v}
 control=components/$unit/debian/control
 version=$(dpkg-parsechangelog -l"components/$unit/debian/changelog" -SVersion)
-expected=${upstream/-/~}
+expected=${upstream/-/\~}
 test "${version%-*}" = "${expected/alpha./alpha}"
 mapfile -t packages < <(sed -n 's/^Package: //p' "$control")
 test "${#packages[@]}" -eq 2

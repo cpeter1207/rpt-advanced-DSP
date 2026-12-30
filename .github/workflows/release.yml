@@ -1,5 +1,11 @@
 name: Release component
 on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Previously qualified component tag to publish
+        type: string
+        required: true
   push:
     tags: ['*/v*']
 permissions:
@@ -8,4 +14,6 @@ permissions:
   pull-requests: read
 jobs:
   promote:
-    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/component-release.yml@a54a6f28aa7962919e24524cd413399431b04d5b
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/component-release.yml@31bf6778b8d426eb63f002d73fb74eae3c38cf2a
+    with:
+      tag: ${{ inputs.tag || '' }}
