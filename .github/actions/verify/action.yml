@@ -39,7 +39,7 @@ runs:
         PHASE: ${{ inputs.phase }}
         COMPONENT: ${{ inputs.component }}
         RPTADV_CONTAINER_PULL: '0'
-        RPTADV_CONTAINER_DOCKER_SOCKET: ${{ inputs.component == 'rptadv-rnnoise-adapter' && inputs.phase == 'native' && '1' || '0' }}
+        RPTADV_CONTAINER_DOCKER_SOCKET: ${{ (inputs.component == 'rptadv-rnnoise-adapter' || inputs.component == 'rptadv-samplerate-adapter') && inputs.phase == 'native' && '1' || '0' }}
       run: |
         bash workflow-tools/tools/run-in-quality-container.sh "$IMAGE" "$PWD/production" bash -ec '
           git config --global --add safe.directory /workspace
