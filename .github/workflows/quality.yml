@@ -1,0 +1,27 @@
+name: DSP quality
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      components: ${{ steps.select.outputs.components }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: select
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: echo "components=$(python3 tools/select-components.py "$BASE" HEAD)" >> "$GITHUB_OUTPUT"
+  quality:
+    needs: changes
+    strategy:
+      fail-fast: false
+      matrix:
+        component: ${{ fromJSON(needs.changes.outputs.components) }}
+    uses: ./.github/workflows/native.yml
+    with:
+      component: ${{ matrix.component }}

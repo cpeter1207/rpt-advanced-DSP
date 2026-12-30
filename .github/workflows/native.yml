@@ -1,0 +1,43 @@
+name: Component verification
+on:
+  workflow_call:
+    inputs:
+      component:
+        type: string
+        required: true
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verify
+        with:
+          component: ${{ inputs.component }}
+          phase: quality
+  platform:
+    needs: independent
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verify
+        with:
+          component: ${{ inputs.component }}
+          phase: native
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.arch == 'amd64'
+        with:
+          name: coverage-${{ inputs.component }}-amd64
+          path: production/build/coverage
+      - uses: cpeter1207/rptadv-shared-library-workflows/actions/retain-debian-build@6ce234cdeb4033b39312a9796ab3c2e2abca2551
+        with:
+          checkout: production
+          packages: production/build/debian-source
+          architecture: ${{ matrix.arch }}
