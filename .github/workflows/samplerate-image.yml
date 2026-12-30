@@ -1,0 +1,19 @@
+name: Publish samplerate quality image
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'components/rptadv-samplerate-adapter/containers/quality.Dockerfile'
+      - 'components/rptadv-samplerate-adapter/rust-toolchain.toml'
+      - 'components/rptadv-samplerate-adapter/Cargo.lock'
+      - '.github/workflows/samplerate-image.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  quality-image:
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/samplerate-quality-image.yml@6a96ae8405373e5380a2fd0c46c0211ce2a55e3e
+    with:
+      code_ref: ${{ github.sha }}
+      image_tag: latest
