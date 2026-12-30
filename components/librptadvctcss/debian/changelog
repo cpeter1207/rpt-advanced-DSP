@@ -1,3 +1,9 @@
+librptadvctcss (0.1.0~alpha3-2) unstable; urgency=medium
+
+  * Publish the independently qualified package from the grouped repository.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Wed, 30 Dec 2026 18:48:00 +0000
+
 librptadvctcss (0.1.0~alpha3-1) unstable; urgency=medium
 
   * License project-owned source under GPL-2.0-or-later.
