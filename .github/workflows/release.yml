@@ -1,0 +1,11 @@
+name: Release component
+on:
+  push:
+    tags: ['*/v*']
+permissions:
+  actions: read
+  contents: write
+  pull-requests: read
+jobs:
+  promote:
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/component-release.yml@a54a6f28aa7962919e24524cd413399431b04d5b

@@ -1,0 +1,9 @@
+name: Required quality
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  quality:
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/component-quality.yml@a54a6f28aa7962919e24524cd413399431b04d5b
+    with:
+      root: components
