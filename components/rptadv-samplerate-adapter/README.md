@@ -81,7 +81,7 @@ their complete implementation context through Doxygen.
 anti-alias rejection, impulse alignment, and repeated reset isolation. Its C
 allocation guard interposes glibc allocation calls made inside the shared
 FFmpeg libraries, beyond Rust-only allocation tracking.
-Project sources and release metadata are hosted at
-<https://github.com/cpeter1207/rptadv-samplerate-adapter>.
+Project sources are in the grouped DSP repository at
+<https://github.com/cpeter1207/rpt-advanced-DSP/tree/main/components/rptadv-samplerate-adapter>.
 
 This project is licensed under GPL-2.0-or-later. See [COPYING](COPYING).

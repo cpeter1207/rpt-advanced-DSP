@@ -14,4 +14,4 @@ Each directory under `components/` is an independently versioned library or adap
 
 Pull requests run the affected components’ quality, packaging and native installation checks on Debian 13 AMD64 and ARM64, including each component’s required AMD64 coverage. Changes to shared tooling select all components. Each job checks out the exact component tree so its source archive contains just that component.
 
-The original repositories continue to publish existing releases and provide pinned Git dependencies.
+Releases are published here with component-specific tags such as `rptadv-ffmpeg-adapter/v0.1.0-alpha.4`. Each release contains the qualified packages for that component.
