@@ -8,6 +8,10 @@
 
 #include "ffmpeg_bridge.h"
 
+#if defined(__x86_64__)
+#include <xmmintrin.h>
+#endif
+
 #include <limits.h>
 #include <math.h>
 #include <stdio.h>
@@ -550,7 +554,7 @@ static int guard_resampled_output(struct rptadv_ffmpeg_bridge_graph *graph,
 	return 0;
 }
 
-int rptadv_ffmpeg_bridge_process(struct rptadv_ffmpeg_bridge_graph *graph,
+static int process_stream(struct rptadv_ffmpeg_bridge_graph *graph,
 				 const float *input, uint32_t input_frames,
 				 float *output, uint32_t output_capacity,
 				 uint32_t *out_input_used,
@@ -593,7 +597,7 @@ int rptadv_ffmpeg_bridge_process(struct rptadv_ffmpeg_bridge_graph *graph,
 	return RPTADV_FFMPEG_BRIDGE_OK;
 }
 
-int rptadv_ffmpeg_bridge_process_block(struct rptadv_ffmpeg_bridge_graph *graph,
+static int process_block(struct rptadv_ffmpeg_bridge_graph *graph,
 				       const float *input, uint32_t frame_count,
 				       float *output)
 {
@@ -655,4 +659,58 @@ int rptadv_ffmpeg_bridge_buffering_state(
 	output->zero_prefix_frames = graph->zero_prefix_frames;
 	output->zero_suffix_frames = graph->zero_suffix_frames;
 	return RPTADV_FFMPEG_BRIDGE_OK;
+}
+
+/* Recursive filters can settle on subnormal values long after the signal
+ * becomes inaudible. Limit flush-to-zero to the calling DSP thread and
+ * restore its floating-point controls on both success and backend failure. */
+static uint64_t enter_audio_float_mode(void)
+{
+#if defined(__x86_64__)
+	const unsigned int previous = _mm_getcsr();
+	_mm_setcsr(previous | _MM_FLUSH_ZERO_ON | (1U << 6)); /* DAZ */
+	return previous;
+#elif defined(__aarch64__)
+	uint64_t previous;
+	__asm__ volatile("mrs %0, fpcr" : "=r"(previous));
+	uint64_t mode = previous | (UINT64_C(1) << 24); /* FZ */
+	__asm__ volatile("msr fpcr, %0" : : "r"(mode) : "memory");
+	return previous;
+#else
+	return 0;
+#endif
+}
+
+static void leave_audio_float_mode(uint64_t previous)
+{
+#if defined(__x86_64__)
+	_mm_setcsr((unsigned int)previous);
+#elif defined(__aarch64__)
+	__asm__ volatile("msr fpcr, %0" : : "r"(previous) : "memory");
+#else
+	(void)previous;
+#endif
+}
+
+int rptadv_ffmpeg_bridge_process(struct rptadv_ffmpeg_bridge_graph *graph,
+				 const float *input, uint32_t input_frames,
+				 float *output, uint32_t output_capacity,
+				 uint32_t *out_input_used,
+				 uint32_t *out_output_generated)
+{
+	uint64_t previous = enter_audio_float_mode();
+	int status = process_stream(graph, input, input_frames, output, output_capacity,
+				    out_input_used, out_output_generated);
+	leave_audio_float_mode(previous);
+	return status;
+}
+
+int rptadv_ffmpeg_bridge_process_block(struct rptadv_ffmpeg_bridge_graph *graph,
+				       const float *input, uint32_t frame_count,
+				       float *output)
+{
+	uint64_t previous = enter_audio_float_mode();
+	int status = process_block(graph, input, frame_count, output);
+	leave_audio_float_mode(previous);
+	return status;
 }
