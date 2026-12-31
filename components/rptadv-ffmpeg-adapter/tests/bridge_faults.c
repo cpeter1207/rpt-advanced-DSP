@@ -54,8 +54,11 @@ static void select_fault(enum fault_point point, unsigned int call)
 }
 
 /* Model the sink's documented error returns and malformed external frames. */
+static void check_audio_mode(void);
+
 static int scripted_sink(AVFilterContext *sink, AVFrame *frame)
 {
+    check_audio_mode();
     if (sink_mode == 0)
         return av_buffersink_get_frame(sink, frame);
     if (sink_mode == 1)
@@ -318,12 +321,38 @@ static void buffering_failures(void)
     rptadv_ffmpeg_bridge_destroy(graph);
 }
 
+static uint64_t flush_mode(void)
+{
+#if defined(__x86_64__)
+    return _mm_getcsr() & 0x8040U;
+#elif defined(__aarch64__)
+    uint64_t control;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+    return control & (UINT64_C(1) << 24);
+#else
+    return 0;
+#endif
+}
+
+static void check_audio_mode(void)
+{
+#if defined(__x86_64__)
+    CHECK(flush_mode() == 0x8040U);
+#elif defined(__aarch64__)
+    CHECK(flush_mode() == (UINT64_C(1) << 24));
+#endif
+}
+
 int main(void)
 {
     creation_failures();
+    const uint64_t caller_mode = flush_mode();
     streaming_failures();
+    CHECK(flush_mode() == caller_mode);
     block_failures();
+    CHECK(flush_mode() == caller_mode);
     nonfinite_resample_output_fails_both_contracts();
+    CHECK(flush_mode() == caller_mode);
     buffering_failures();
     return 0;
 }
