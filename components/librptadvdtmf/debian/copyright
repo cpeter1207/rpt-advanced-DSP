@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: librptadvdtmf
-Source: https://github.com/cpeter1207/librptadvdtmf
+Source: https://github.com/cpeter1207/rpt-advanced-DSP/tree/main/components/librptadvdtmf
 
 Files: *
 Copyright: 2026 Chris Peterson
