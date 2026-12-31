@@ -2,7 +2,7 @@ Source: rptadv-samplerate-adapter
 Section: libs
 Priority: optional
 Maintainer: Chris Peterson <cpeter1207@users.noreply.github.com>
-Homepage: https://github.com/cpeter1207/rptadv-samplerate-adapter
+Homepage: https://github.com/cpeter1207/rpt-advanced-DSP/tree/main/components/rptadv-samplerate-adapter
 Build-Depends: cargo, debhelper-compat (= 13), libswresample-dev, libavutil-dev, pkg-config, rustc
 Standards-Version: 4.7.2
 Rules-Requires-Root: no

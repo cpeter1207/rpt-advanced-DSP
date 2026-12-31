@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.85"
 license = "GPL-2.0-or-later"
 description = "Portable DCS receive and transmit ABI for rpt_advanced"
-repository = "https://github.com/cpeter1207/librptadvdcs"
+repository = "https://github.com/cpeter1207/rpt-advanced-DSP"
 publish = false
 
 [lib]

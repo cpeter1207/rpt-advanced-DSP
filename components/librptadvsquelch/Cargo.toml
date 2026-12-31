@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.85"
 license = "GPL-2.0-or-later"
 description = "Portable MICOR and VOX squelch ABI for rpt_advanced"
-repository = "https://github.com/cpeter1207/librptadvsquelch"
+repository = "https://github.com/cpeter1207/rpt-advanced-DSP"
 publish = false
 
 [lib]

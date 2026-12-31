@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: librptadvdcs
-Source: https://github.com/cpeter1207/librptadvdcs
+Source: https://github.com/cpeter1207/rpt-advanced-DSP/tree/main/components/librptadvdcs
 
 Files: *
 Copyright: 2026 Chris Peterson

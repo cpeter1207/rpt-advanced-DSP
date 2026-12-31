@@ -2,7 +2,7 @@ Source: rptadv-rnnoise-adapter
 Section: libs
 Priority: optional
 Maintainer: Chris Peterson <cpeter1207@users.noreply.github.com>
-Homepage: https://github.com/cpeter1207/rptadv-rnnoise-adapter
+Homepage: https://github.com/cpeter1207/rpt-advanced-DSP/tree/main/components/rptadv-rnnoise-adapter
 Build-Depends: cargo, debhelper-compat (= 13), librnnoise-dev (>= 0.2), pkg-config, rustc
 Standards-Version: 4.7.2
 Rules-Requires-Root: no

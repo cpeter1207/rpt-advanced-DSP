@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rptadv-rnnoise-adapter
-Source: https://github.com/cpeter1207/rptadv-rnnoise-adapter
+Source: https://github.com/cpeter1207/rpt-advanced-DSP/tree/main/components/rptadv-rnnoise-adapter
 
 Files: *
 Copyright: 2026 Chris Peterson
