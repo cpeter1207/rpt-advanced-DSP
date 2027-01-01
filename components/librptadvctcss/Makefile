@@ -14,7 +14,7 @@ PKG_CONFIG ?= pkg-config
 
 PACKAGE := librptadvctcss
 CRATE := rptadvctcss
-PACKAGE_VERSION ?= 0.1.0-alpha.3
+PACKAGE_VERSION ?= 0.1.0-alpha.4
 SOVERSION := 2
 PREFIX ?= /usr/local
 DESTDIR ?=
