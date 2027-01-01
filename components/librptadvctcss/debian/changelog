@@ -1,3 +1,9 @@
+librptadvctcss (0.1.0~alpha4-1) unstable; urgency=medium
+
+  * Require more than 20 ms of continuous tone evidence at every probe rate.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Fri, 01 Jan 2027 16:49:03 +0000
+
 librptadvctcss (0.1.0~alpha3-2) unstable; urgency=medium
 
   * Publish the independently qualified package from the grouped repository.

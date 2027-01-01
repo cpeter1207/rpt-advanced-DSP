@@ -564,7 +564,13 @@ impl ReceiveState {
                     selected_detector_probed = true;
                     selected_detector_qualified = qualified;
                 }
-                if qualified {
+                // A probe is a quarter cycle, so the same score covers very
+                // different durations at 67 and 250.3 Hz. Count complete
+                // intervals between hits, including across callback boundaries.
+                let elapsed = i32::from(detector.decode - 1) * i32::from(detector.counter_factor);
+                if qualified
+                    && (selected || elapsed >= (SAMPLE_RATE_HZ as i32 / 50 + 1) * SCOUNT_MUL)
+                {
                     hit = tone_index as i16;
                 }
             }
@@ -762,10 +768,12 @@ mod tests {
     fn qualification_release_and_blank_behavior_match_the_fixed_point_state_machine() {
         let mut state = ReceiveState::default();
         state.configure(1_u64 << 11, false);
-        // Match the focused C harness: one sample visit, immediate threshold
-        // qualification, then loss and a 200 ms release blanking period.
+        // One probe per sample isolates acquisition timing from tone filtering.
         state.test_prepare_detector(11);
-        let silence = [0.0_f32];
+        state.detectors[11].fudge_factor = FUDGE_FACTOR;
+        let silence = [0.0_f32; 161];
+        assert_eq!(unsafe { state.process(silence.as_ptr(), 160, true) }, -1);
+        assert_eq!(unsafe { state.process(silence.as_ptr(), 1, true) }, -1);
         assert_eq!(unsafe { state.process(silence.as_ptr(), 1, true) }, 11);
         state.test_set_detector_release(11);
         assert_eq!(unsafe { state.process(silence.as_ptr(), 1, true) }, -1);
